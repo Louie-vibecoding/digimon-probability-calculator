@@ -682,6 +682,7 @@ const turnDrawsInput = document.querySelector("#turn-draws");
 const trialsInput = document.querySelector("#trials");
 const resetButton = document.querySelector("#reset-button");
 const errorMessage = document.querySelector("#error-message");
+const offlineDownloadLink = document.querySelector(".hero-download");
 
 const resultValue = document.querySelector("#result-value");
 const resultDetail = document.querySelector("#result-detail");
@@ -718,6 +719,12 @@ function buildScenarioRows(prefix, grid) {
 function buildRows() {
   for (const group of CONDITION_GROUPS) {
     buildScenarioRows(group.prefix, document.querySelector(`#${group.gridId}`));
+  }
+}
+
+function hideRedundantDownloadLink() {
+  if (window.location.protocol === "file:" && offlineDownloadLink) {
+    offlineDownloadLink.hidden = true;
   }
 }
 
@@ -936,6 +943,7 @@ function resetForm() {
 }
 
 buildRows();
+hideRedundantDownloadLink();
 setOptionalConditionStates();
 bindScrollForwarding();
 

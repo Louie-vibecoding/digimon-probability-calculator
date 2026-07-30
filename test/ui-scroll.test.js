@@ -38,3 +38,11 @@ test("calculator page exposes four OR condition groups", async () => {
   assert.match(app, /condition-four-grid/);
   assert.match(app, /启用条件4/);
 });
+
+test("offline file hides the redundant offline download link", async () => {
+  const app = await readFile(new URL("../web/app.js", import.meta.url), "utf8");
+
+  assert.match(app, /function hideRedundantDownloadLink\(\)/);
+  assert.match(app, /window\.location\.protocol === "file:"/);
+  assert.match(app, /offlineDownloadLink\.hidden = true/);
+});
