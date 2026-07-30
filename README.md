@@ -2,6 +2,11 @@
 
 一个面向数码宝贝卡牌对战的 Combo 概率计算器。计算逻辑在浏览器本地运行，不需要联网，也不会上传任何输入。
 
+## 快速入口
+
+- 在线使用：https://louie-vibecoding.github.io/digimon-probability-calculator/
+- 下载离线版：https://github.com/Louie-vibecoding/digimon-probability-calculator/releases/latest/download/digimon-probability-calculator.html
+
 ## 使用方式
 
 ### 在线访问
@@ -14,7 +19,7 @@ https://louie-vibecoding.github.io/digimon-probability-calculator/
 
 ### 离线使用
 
-从 GitHub Releases 下载 `digimon-probability-calculator.html` 后，直接双击打开即可使用。这个文件已经内置页面、样式和计算逻辑，不依赖 `localhost`、Node.js 或网络。
+点击上面的“下载离线版”链接，保存 `digimon-probability-calculator.html` 后，直接双击打开即可使用。这个文件已经内置页面、样式和计算逻辑，不依赖 `localhost`、Node.js 或网络。
 
 ## 当前规则
 

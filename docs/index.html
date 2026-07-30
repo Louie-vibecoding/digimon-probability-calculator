@@ -37,6 +37,10 @@ body {
 .eyebrow, .section-kicker { margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.18em; font-size: 12px; color: var(--accent-deep); }
 .hero h1, .section-heading h2 { margin: 0; font-size: clamp(30px, 5vw, 54px); line-height: 1; font-weight: 800; }
 .hero-text { margin: 16px 0 0; max-width: 760px; font-size: 17px; line-height: 1.7; color: var(--muted); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.hero-actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 999px; padding: 0 18px; text-decoration: none; font-weight: 800; }
+.hero-download { color: #fff7ef; background: linear-gradient(135deg, var(--accent), var(--accent-deep)); box-shadow: 0 14px 28px rgba(127,44,0,0.22); }
+.hero-source { color: var(--accent-deep); background: rgba(255,255,255,0.72); border: 1px solid rgba(127,44,0,0.18); }
 .layout { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 22px; height: calc(100vh - 210px); min-height: 560px; }
 .panel { background: var(--paper); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.55); border-radius: 28px; box-shadow: var(--shadow); padding: 24px; overflow-y: auto; scrollbar-gutter: stable; }
 .section-heading h2 { font-size: 28px; }
@@ -110,6 +114,14 @@ input:focus, select:focus { outline: 2px solid rgba(181,74,0,0.18); border-color
           <p class="hero-text">
             固定 50 张卡组，先抽 5 张起手，再切 5 张安防。条件1到条件4可以分别配置卡名、投入、手牌要求与安防要求。
           </p>
+          <div class="hero-actions" aria-label="下载和源码链接">
+            <a class="hero-download" href="https://github.com/Louie-vibecoding/digimon-probability-calculator/releases/latest/download/digimon-probability-calculator.html" download>
+              下载离线版 HTML
+            </a>
+            <a class="hero-source" href="https://github.com/Louie-vibecoding/digimon-probability-calculator" target="_blank" rel="noopener noreferrer">
+              查看开源代码
+            </a>
+          </div>
         </div>
       </header>
 
