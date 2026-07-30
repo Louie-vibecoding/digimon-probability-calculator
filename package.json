@@ -1,0 +1,13 @@
+{
+  "name": "digimon-probability-calculator",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-static.js",
+    "cli": "node src/cli.js",
+    "serve": "node web/server.js",
+    "start": "node web/server.js",
+    "test": "node --test"
+  }
+}

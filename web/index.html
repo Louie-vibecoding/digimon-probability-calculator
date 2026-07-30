@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>数码宝贝 Combo 概率计算器</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23a64f1b'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-size='32' fill='white'%3ED%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Digimon Card Game Monte Carlo</p>
+          <h1>数码宝贝 Combo 概率计算器</h1>
+          <p class="hero-text">
+            固定 50 张卡组，先抽 5 张起手，再切 5 张安防。条件1到条件4可以分别配置卡名、投入、手牌要求与安防要求。
+          </p>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel form-panel">
+          <div class="section-heading">
+            <p class="section-kicker">规则输入</p>
+            <h2>Combo 条件</h2>
+          </div>
+
+          <form id="calculator-form" class="calculator-form">
+            <div class="rule-card">
+              <strong>固定规则</strong>
+              <p>主卡组 50 张。第零回合先抽 5 张，再从剩余牌组切 5 张进入安防。安防会影响后续牌库，但不计入手牌。</p>
+            </div>
+
+            <section class="config-section">
+              <div class="section-title-row">
+                <h3>条件1</h3>
+              </div>
+              <div class="scenario-grid card-head">
+                <span>槽位</span>
+                <span>自定义名称</span>
+                <span>投入</span>
+                <span>手牌至少</span>
+                <span>安防至少</span>
+              </div>
+              <div id="condition-one-grid" class="scenario-grid"></div>
+            </section>
+
+            <div class="or-divider">或</div>
+
+            <section class="config-section">
+              <div class="section-title-row">
+                <h3>条件2</h3>
+                <label class="toggle-field">
+                  <input id="enable-condition-two" type="checkbox" />
+                  <span>启用条件2</span>
+                </label>
+              </div>
+              <div class="scenario-grid card-head optional-condition condition-two-only">
+                <span>槽位</span>
+                <span>自定义名称</span>
+                <span>投入</span>
+                <span>手牌至少</span>
+                <span>安防至少</span>
+              </div>
+              <div id="condition-two-grid" class="scenario-grid optional-condition condition-two-only"></div>
+            </section>
+
+            <div class="or-divider">或</div>
+
+            <section class="config-section">
+              <div class="section-title-row">
+                <h3>条件3</h3>
+                <label class="toggle-field">
+                  <input id="enable-condition-three" type="checkbox" />
+                  <span>启用条件3</span>
+                </label>
+              </div>
+              <div class="scenario-grid card-head optional-condition condition-three-only">
+                <span>槽位</span>
+                <span>自定义名称</span>
+                <span>投入</span>
+                <span>手牌至少</span>
+                <span>安防至少</span>
+              </div>
+              <div id="condition-three-grid" class="scenario-grid optional-condition condition-three-only"></div>
+            </section>
+
+            <div class="or-divider">或</div>
+
+            <section class="config-section">
+              <div class="section-title-row">
+                <h3>条件4</h3>
+                <label class="toggle-field">
+                  <input id="enable-condition-four" type="checkbox" />
+                  <span>启用条件4</span>
+                </label>
+              </div>
+              <div class="scenario-grid card-head optional-condition condition-four-only">
+                <span>槽位</span>
+                <span>自定义名称</span>
+                <span>投入</span>
+                <span>手牌至少</span>
+                <span>安防至少</span>
+              </div>
+              <div id="condition-four-grid" class="scenario-grid optional-condition condition-four-only"></div>
+            </section>
+
+            <label class="field field-wide">
+              <span>每回合抽牌数</span>
+              <input id="turn-draws" name="turnDraws" type="text" value="1,1,1" placeholder="例如：1,1,1" />
+              <small>按回合顺序填写，用英文逗号分隔。</small>
+            </label>
+
+            <label class="field field-wide">
+              <span>蒙特卡洛模拟次数</span>
+              <input id="trials" name="trials" type="number" min="1" max="100000" step="1" value="20000" />
+              <small>可填写 1 到 100000。</small>
+            </label>
+
+            <div class="action-row">
+              <button type="button" id="reset-button" class="secondary-button">重置所有条件</button>
+              <button type="submit" class="primary-button">开始模拟</button>
+            </div>
+            <p id="error-message" class="error-message hidden"></p>
+          </form>
+        </section>
+
+        <section class="panel result-panel">
+          <div class="section-heading">
+            <p class="section-kicker">模拟结果</p>
+            <h2>任一条件组达成概率</h2>
+          </div>
+
+          <div class="result-card">
+            <p class="result-label">成功率</p>
+            <p id="result-value" class="result-value">0.00%</p>
+            <p id="result-detail" class="result-detail">等待输入参数后开始模拟。</p>
+          </div>
+
+          <div class="mini-stats">
+            <div class="mini-stat"><span>命中概率</span><strong id="stat-hit">0.00%</strong></div>
+            <div class="mini-stat"><span>落空概率</span><strong id="stat-miss">100.00%</strong></div>
+            <div class="mini-stat"><span>成功次数</span><strong id="stat-successes">0 / 0</strong></div>
+            <div class="mini-stat"><span>要求组件</span><strong id="stat-required">无</strong></div>
+          </div>
+
+          <div class="explanation">
+            <h3>样本流程</h3>
+            <p id="sample-opening">起手：-</p>
+            <p id="sample-security">安防：-</p>
+            <p id="sample-draws">回合抽牌：-</p>
+            <p id="sample-owned">最终持有：-</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
