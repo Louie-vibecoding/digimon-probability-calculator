@@ -39,10 +39,17 @@ test("calculator page exposes four OR condition groups", async () => {
   assert.match(app, /启用条件4/);
 });
 
-test("offline file hides the redundant offline download link", async () => {
+test("offline file removes the redundant offline download link", async () => {
   const app = await readFile(new URL("../web/app.js", import.meta.url), "utf8");
+  const offlineHtml = await readFile(new URL("../dist/digimon-probability-calculator.html", import.meta.url), "utf8");
+  const pagesHtml = await readFile(new URL("../docs/index.html", import.meta.url), "utf8");
 
   assert.match(app, /function hideRedundantDownloadLink\(\)/);
   assert.match(app, /window\.location\.protocol === "file:"/);
-  assert.match(app, /offlineDownloadLink\.hidden = true/);
+  assert.match(app, /offlineDownloadLink\.remove\(\)/);
+  assert.doesNotMatch(app, /offlineDownloadLink\.hidden = true/);
+  assert.doesNotMatch(offlineHtml, /下载离线版 HTML/);
+  assert.doesNotMatch(offlineHtml, /class="hero-download"/);
+  assert.match(pagesHtml, /下载离线版 HTML/);
+  assert.match(pagesHtml, /class="hero-download"/);
 });

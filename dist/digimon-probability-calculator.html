@@ -115,9 +115,6 @@ input:focus, select:focus { outline: 2px solid rgba(181,74,0,0.18); border-color
             固定 50 张卡组，先抽 5 张起手，再切 5 张安防。条件1到条件4可以分别配置卡名、投入、手牌要求与安防要求。
           </p>
           <div class="hero-actions" aria-label="下载和源码链接">
-            <a class="hero-download" href="https://github.com/Louie-vibecoding/digimon-probability-calculator/releases/latest/download/digimon-probability-calculator.html" download>
-              下载离线版 HTML
-            </a>
             <a class="hero-source" href="https://github.com/Louie-vibecoding/digimon-probability-calculator" target="_blank" rel="noopener noreferrer">
               查看开源代码
             </a>
@@ -724,7 +721,7 @@ function buildRows() {
 
 function hideRedundantDownloadLink() {
   if (window.location.protocol === "file:" && offlineDownloadLink) {
-    offlineDownloadLink.hidden = true;
+    offlineDownloadLink.remove();
   }
 }
 

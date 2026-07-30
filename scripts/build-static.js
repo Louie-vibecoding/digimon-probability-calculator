@@ -41,9 +41,23 @@ function assertEmbeddable(name, source, closingTag) {
   }
 }
 
-function buildSingleFileHtml({ html, css, calculator, app }) {
+function removeOfflineDownloadLink(html) {
+  const withoutDownloadLink = html.replace(
+    /\n\s*<a class="hero-download"[\s\S]*?<\/a>/,
+    ""
+  );
+
+  if (withoutDownloadLink === html) {
+    throw new Error("Could not find the offline download link in web/index.html.");
+  }
+
+  return withoutDownloadLink;
+}
+
+function buildSingleFileHtml({ html, css, calculator, app, includeOfflineDownloadLink = true }) {
   assertEmbeddable("web/styles.css", css, "</style>");
   assertEmbeddable("JavaScript source", calculator + app, "</script>");
+  const pageHtml = includeOfflineDownloadLink ? html : removeOfflineDownloadLink(html);
 
   const bundledScript = [
     "(() => {",
@@ -53,7 +67,7 @@ function buildSingleFileHtml({ html, css, calculator, app }) {
     "})();"
   ].join("\n\n");
 
-  const withInlineCss = html.replace(
+  const withInlineCss = pageHtml.replace(
     /\s*<link rel="stylesheet" href="\.\/styles\.css" \/>\s*/,
     `\n    <style>\n${css}\n    </style>\n`
   );
@@ -63,7 +77,7 @@ function buildSingleFileHtml({ html, css, calculator, app }) {
     `\n    <script>\n${bundledScript}\n    </script>\n`
   );
 
-  if (withInlineScript === html) {
+  if (withInlineScript === pageHtml) {
     throw new Error("Could not replace the stylesheet and module script tags.");
   }
 
@@ -81,7 +95,20 @@ async function main() {
     readFile(sourcePaths.calculator, "utf8")
   ]);
 
-  const output = buildSingleFileHtml({ html, css, app, calculator });
+  const offlineOutput = buildSingleFileHtml({
+    html,
+    css,
+    app,
+    calculator,
+    includeOfflineDownloadLink: false
+  });
+  const pagesOutput = buildSingleFileHtml({
+    html,
+    css,
+    app,
+    calculator,
+    includeOfflineDownloadLink: true
+  });
 
   await Promise.all([
     mkdir(path.dirname(outputPaths.offline), { recursive: true }),
@@ -89,8 +116,8 @@ async function main() {
   ]);
 
   await Promise.all([
-    writeFile(outputPaths.offline, output, "utf8"),
-    writeFile(outputPaths.pages, output, "utf8")
+    writeFile(outputPaths.offline, offlineOutput, "utf8"),
+    writeFile(outputPaths.pages, pagesOutput, "utf8")
   ]);
 
   console.log(`Built offline file: ${outputPaths.offline}`);

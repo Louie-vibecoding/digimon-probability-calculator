@@ -724,7 +724,7 @@ function buildRows() {
 
 function hideRedundantDownloadLink() {
   if (window.location.protocol === "file:" && offlineDownloadLink) {
-    offlineDownloadLink.hidden = true;
+    offlineDownloadLink.remove();
   }
 }
 
